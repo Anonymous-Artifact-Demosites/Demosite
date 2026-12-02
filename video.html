@@ -766,7 +766,8 @@
                   </p>
                 </div>
                 <p style="margin-bottom: 30px;">
-                  The New York Times is one of the world's most influential media platforms. Our analysis revealed a systemic failure in identity state management. Vulnerabilities across the entire account lifecycle allow attackers to pre-hijack accounts (T1), completely take them over by swapping identifiers (T3), maintain access after password resets (T4), and establish persistent backdoors without authentication (T5).
+                  <!-- Original wording retained: The New York Times is one of the world's most influential media platforms. Our analysis revealed a systemic failure in identity state management. Vulnerabilities across the entire account lifecycle allow attackers to pre-hijack accounts (T1), completely take them over by swapping identifiers (T3), maintain access after password resets (T4), and establish persistent backdoors without authentication (T5). -->
+                        The New York Times is a news publication. The final study results include T1, T5, and T6. The demonstrations below focus on account pre-hijacking (T1) and IdP binding without reauthentication (T5).
                 </p>
                 
                 <!-- Problem 2.1: T1 -->
@@ -823,14 +824,16 @@
                     <div>
                       <h6 style="font-weight: bold; margin-bottom: 10px; color: #721c24;">Gateway to Escalation:</h6>
                       <p style="margin-bottom: 0; line-height: 1.8;">
-                        This initial foothold is the necessary prerequisite for executing more severe attacks like T3 (Total Takeover) or T5 (Backdoor Planting).
+                        <!-- Original wording retained: This initial foothold is the necessary prerequisite for executing more severe attacks like T3 (Total Takeover) or T5 (Backdoor Planting). -->
+                        This initial foothold provides account access that can be used to bind an attacker-controlled IdP identity through T5.
                       </p>
                     </div>
                   </div>
                 </div>
                 
                 <!-- Problem 2.2: T3 -->
-                <div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
+                <!-- Archived case section T3; retained for reference, excluded from the displayed final results.
+<div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
                   <h3 class="title is-4" id="T3">T3: Account Takeover via Identifier Update</h3>
                   
                   <h4 class="title is-5" style="margin-top: 20px;">Demonstration</h4>
@@ -891,9 +894,11 @@
                     </div>
                   </div>
                 </div>
+                -->
                 
                 <!-- Problem 2.3: T4 -->
-                <div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
+                <!-- Archived case section T4; retained for reference, excluded from the displayed final results.
+<div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
                   <h3 class="title is-4" id="T4">T4: Session Persistence after Credential Change</h3>
                   
                   <h4 class="title is-5" style="margin-top: 20px;">Demonstration</h4>
@@ -950,9 +955,11 @@
                     </div>
                   </div>
                 </div>
+                -->
                 
                 <!-- Problem 2.4: T5 -->
-                <div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
+                <!-- Original wording for T5; retained for reference.
+<div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
                   <h3 class="title is-4" id="T5">T5: Unauthorized Third-party Credential Manipulation</h3>
                   
                   <h4 class="title is-5" style="margin-top: 20px;">Demonstration</h4>
@@ -1010,6 +1017,69 @@
                       <h6 style="font-weight: bold; margin-bottom: 10px; color: #721c24;">Stealthy Persistence:</h6>
                       <p style="margin-bottom: 0; line-height: 1.8;">
                         Attackers can bind a secondary, inconspicuous social account (e.g., a generic "Apple ID" with a hidden email) that the victim might overlook or confuse with their own, ensuring permanent access.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                -->
+                <div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
+                  <h3 class="title is-4" id="T5">T5: Unauthorized Third-party Credential Manipulation</h3>
+
+                  <h4 class="title is-5" style="margin-top: 20px;">Demonstration</h4>
+                  <p style="margin-bottom: 20px;">
+                    This demonstration assumes that the attacker already holds a valid session for the account, for example through T1. It illustrates T5: binding an attacker-controlled IdP identity without reauthentication (Q8).
+                  </p>
+
+                  <div style="margin: 20px 0; padding: 20px; background-color: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px;">
+                    <h5 style="font-size: 1.1em; font-weight: bold; margin-bottom: 15px; color: #856404;">Step 1: Planting the Backdoor (Attacker's Actions)</h5>
+                    <ol style="margin-left: 20px; padding-left: 10px; line-height: 1.8;">
+                      <li style="margin-bottom: 8px;">Using an already valid login session, navigate to <strong>Account Settings</strong>.</li>
+                      <li style="margin-bottom: 8px;">Click <strong>"Connect Apple"</strong> and select the attacker's own Apple account.</li>
+                    </ol>
+                    <div style="margin-top: 12px; padding: 10px; background-color: #fff9e6; border-radius: 4px; color: #856404;">
+                      <strong>Observation:</strong> The system binds the new OAuth method immediately <strong>without</strong> asking for the account password.
+                    </div>
+                  </div>
+
+                  <div style="margin: 20px 0; padding: 20px; background-color: #d1ecf1; border-left: 4px solid #17a2b8; border-radius: 4px;">
+                    <h5 style="font-size: 1.1em; font-weight: bold; margin-bottom: 15px; color: #0c5460;">Step 2: Removing the Unauthorized Binding</h5>
+                    <ol style="margin-left: 20px; padding-left: 10px; line-height: 1.8;">
+                      <li style="margin-bottom: 8px;">The victim navigates to <strong>Account Settings</strong> and notices that Apple appears in the <strong>"Connected"</strong> section, even though they never linked an Apple account.</li>
+                      <li style="margin-bottom: 8px;">The victim finds this suspicious and clicks the <strong>"Disconnect"</strong> button next to Apple to remove the unauthorized connection.</li>
+                    </ol>
+                    <div style="margin-top: 12px; padding: 10px; background-color: #e7f3f5; border-radius: 4px; font-weight: bold; color: #0c5460;">
+                      <strong>Counter-Attack:</strong> If the attacker still holds a valid login session, they can return to the same settings page and click <strong>"Connect"</strong> to restore the Apple binding without reauthentication.
+                    </div>
+                    <div style="margin-top: 12px; padding: 10px; background-color: #e7f3f5; border-radius: 4px; color: #0c5460;">
+                      <strong>Observation:</strong> The backdoor is instantly restored, and Apple reappears in the <strong>"Connected"</strong> section.
+                    </div>
+                  </div>
+
+                  <div style="text-align: center; margin: 30px 0;">
+                    <img src="./static/images/question/NYTimes - T5.png" alt="T5 Demonstration Screenshot" class="zoomable" style="max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                    <p style="font-style: italic; margin-top: 10px; color: #666;">
+                      Figure: The Unverified OAuth Interface Enabling Persistent Backdoors.
+                    </p>
+                  </div>
+
+                  <div style="margin: 20px 0; padding: 20px; background-color: #f8d7da; border-left: 4px solid #dc3545; border-radius: 4px;">
+                    <h5 style="font-size: 1.1em; font-weight: bold; margin-bottom: 15px; color: #721c24;">Impact and Consequences:</h5>
+                    <div style="margin-bottom: 20px;">
+                      <h6 style="font-weight: bold; margin-bottom: 10px; color: #721c24;">Rebinding Through an Existing Session:</h6>
+                      <p style="margin-bottom: 0; line-height: 1.8;">
+                        Removing an IdP binding does not prevent another binding operation by someone who still has a valid session. Without reauthentication, that session can be used to bind an attacker-controlled identity again.
+                      </p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                      <h6 style="font-weight: bold; margin-bottom: 10px; color: #721c24;">Bypassing Strong Authentication:</h6>
+                      <p style="margin-bottom: 0; line-height: 1.8;">
+                        While the unauthorized Apple binding remains valid, it provides an additional login route. A strong account password does not substitute for reauthentication at the binding operation.
+                      </p>
+                    </div>
+                    <div>
+                      <h6 style="font-weight: bold; margin-bottom: 10px; color: #721c24;">Stealthy Persistence:</h6>
+                      <p style="margin-bottom: 0; line-height: 1.8;">
+                        An attacker-controlled IdP binding can be mistaken for a legitimate connection when the interface does not clearly identify the bound account.
                       </p>
                     </div>
                   </div>
@@ -1161,11 +1231,13 @@
                   </p>
                 </div>
                 <p style="margin-bottom: 30px;">
-                  Spotify is the world's largest music streaming platform with over 600 million users. Our analysis revealed a comprehensive breakdown in identity verification and account management. Attackers can preemptively register accounts without email verification and implicitly link them with victim identities (T1). Attackers can then completely take over accounts through weak email change procedures (T3), establish persistent backdoors through opaque OAuth management (T5), and permanently lock victims out of their accounts through identifier lockout (T7).
+                  <!-- Original wording retained: Spotify is the world's largest music streaming platform with over 600 million users. Our analysis revealed a comprehensive breakdown in identity verification and account management. Attackers can preemptively register accounts without email verification and implicitly link them with victim identities (T1). Attackers can then completely take over accounts through weak email change procedures (T3), establish persistent backdoors through opaque OAuth management (T5), and permanently lock victims out of their accounts through identifier lockout (T7). -->
+                        Spotify is a music streaming platform. The final study results include IdP binding without reauthentication (T5) and registration denial of service caused by identifier lock-in (T7). The demonstrations below describe these two mechanisms.
                 </p>
                 
                 <!-- Problem 4.1: T1 -->
-                <div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
+                <!-- Archived case section T1-Spotify; retained for reference, excluded from the displayed final results.
+<div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
                   <h3 class="title is-4" id="T1-Spotify">T1: Implicit Pre-hijacking of First-party Accounts</h3>
                   
                   <h4 class="title is-5" style="margin-top: 20px;">Demonstration</h4>
@@ -1233,9 +1305,11 @@
                     </div>
                   </div>
                 </div>
+                -->
 
                 <!-- Problem 4.2: T3 -->
-                <div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
+                <!-- Archived case section T3-Spotify; retained for reference, excluded from the displayed final results.
+<div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
                   <h3 class="title is-4" id="T3-Spotify">T3: Account Takeover via Password-Only Email Change</h3>
                   
                   <h4 class="title is-5" style="margin-top: 20px;">Demonstration</h4>
@@ -1298,9 +1372,11 @@
                     </div>
                   </div>
                 </div>
+                -->
 
                 <!-- Problem 4.3: T5 -->
-                <div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
+                <!-- Original wording for T5-Spotify; retained for reference.
+<div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
                   <h3 class="title is-4" id="T5-Spotify">T5: Opaque OAuth Backdoor via Hidden Identity Providers</h3>
                   
                   <h4 class="title is-5" style="margin-top: 20px;">Demonstration</h4>
@@ -1371,9 +1447,82 @@
                     </div>
                   </div>
                 </div>
+                -->
+                <div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
+                  <h3 class="title is-4" id="T5-Spotify">T5: Opaque OAuth Backdoor via Hidden Identity Providers</h3>
+
+                  <h4 class="title is-5" style="margin-top: 20px;">Demonstration</h4>
+                  <p style="margin-bottom: 20px;">
+                    This T5 demonstration assumes that the attacker already has a valid login session. The account allows an IdP identity to be bound without reauthentication (<strong>Q8</strong>). Its management interface also shows only the connected provider type, rather than the specific account identity (<strong>Q10</strong>), making unauthorized bindings harder to identify.
+                  </p>
+
+                  <div style="margin: 20px 0; padding: 20px; background-color: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px;">
+                    <h5 style="font-size: 1.1em; font-weight: bold; margin-bottom: 15px; color: #856404;">Attack Process:</h5>
+                    <ol style="margin-left: 20px; padding-left: 10px; line-height: 1.8;">
+                      <li style="margin-bottom: 8px;">
+                        Using an already valid login session, the attacker navigates to <strong>Account Settings &gt; Connected Apps</strong> or the corresponding OAuth management page.
+                      </li>
+                      <li style="margin-bottom: 8px;">
+                        The attacker clicks <strong>"Connect Google"</strong> or <strong>"Connect Facebook"</strong> and selects an attacker-controlled account to link.
+                      </li>
+                      <li style="margin-bottom: 8px;">
+                        The system binds the new OAuth method without requiring re-authentication or password confirmation (<strong>Q8</strong>).
+                      </li>
+                      <li style="margin-bottom: 8px;">
+                        The management interface updates to show that "Google" (or "Facebook") is now connected, but does not display which specific Google account email address is bound.
+                      </li>
+                    </ol>
+                    <div style="margin-top: 12px; padding: 10px; background-color: #fff9e6; border-radius: 4px; color: #856404;">
+                      <strong>Observation:</strong> The UI displays only generic IdP names (e.g., "Connected to Google"), making it impossible for the victim to distinguish between their own legitimate Google account and the attacker's malicious binding.
+                    </div>
+                  </div>
+
+                  <div style="margin: 20px 0; padding: 20px; background-color: #d1ecf1; border-left: 4px solid #17a2b8; border-radius: 4px;">
+                    <h5 style="font-size: 1.1em; font-weight: bold; margin-bottom: 15px; color: #0c5460;">Victim's Attempted Remediation:</h5>
+                    <ol style="margin-left: 20px; padding-left: 10px; line-height: 1.8;">
+                      <li style="margin-bottom: 8px;">The victim suspects a breach and navigates to the OAuth management page.</li>
+                      <li style="margin-bottom: 8px;">The victim sees "Google" listed as connected and assumes it is their own account, since they may have used Google OAuth previously.</li>
+                      <li style="margin-bottom: 8px;">Even if suspicious, the victim cannot verify which Google account is bound, as the interface only shows "Connected to Google" without revealing the email address.</li>
+                      <li style="margin-bottom: 8px;">If the attacker still holds a valid login session after the binding is disconnected, the lack of reauthentication permits another binding operation.</li>
+                    </ol>
+                    <div style="margin-top: 12px; padding: 10px; background-color: #e7f3f5; border-radius: 4px; font-weight: bold; color: #0c5460;">
+                      <strong>Critical Flaw:</strong> The management interface provides no visibility into the actual bound accounts, preventing effective security audits and remediation.
+                    </div>
+                  </div>
+
+                  <div style="text-align: center; margin: 30px 0;">
+                    <img src="./static/images/question/Spotify - T5.png" alt="Spotify T5 OAuth Management Interface" class="zoomable" style="max-width: min(100%, 654px); height: auto; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                    <p style="font-style: italic; margin-top: 10px; color: #666;">
+                      Figure: Spotify's opaque OAuth management interface that only displays IdP types without revealing specific account email addresses.
+                    </p>
+                  </div>
+
+                  <div style="margin: 20px 0; padding: 20px; background-color: #f8d7da; border-left: 4px solid #dc3545; border-radius: 4px;">
+                    <h5 style="font-size: 1.1em; font-weight: bold; margin-bottom: 15px; color: #721c24;">Impact and Consequences:</h5>
+                    <div style="margin-bottom: 20px;">
+                      <h6 style="font-weight: bold; margin-bottom: 10px; color: #721c24;">Hidden Shadow Credential:</h6>
+                      <p style="margin-bottom: 0; line-height: 1.8;">
+                        The OAuth binding serves as a persistent backdoor that bypasses password resets and email changes. Even if the victim changes their password or primary email, the attacker retains access through the bound OAuth account, which remains invisible due to the opaque UI design.
+                      </p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                      <h6 style="font-weight: bold; margin-bottom: 10px; color: #721c24;">Impossible Security Audit:</h6>
+                      <p style="margin-bottom: 0; line-height: 1.8;">
+                        The victim cannot perform a meaningful security audit because the interface hides the specific account details. This creates a false sense of security, as the victim believes they can see all connected accounts when in reality the critical information is obscured.
+                      </p>
+                    </div>
+                    <div>
+                      <h6 style="font-weight: bold; margin-bottom: 10px; color: #721c24;">Permanent Access Channel:</h6>
+                      <p style="margin-bottom: 0; line-height: 1.8;">
+                        The backdoor persists indefinitely, allowing the attacker to maintain long-term access for surveillance, data exfiltration, or further account manipulation without the victim's knowledge.
+                      </p>
+                    </div>
+                  </div>
+                </div>
 
                 <!-- Problem 4.4: T7 -->
-                <div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
+                <!-- Original wording for T7-Spotify; retained for reference.
+<div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
                   <h3 class="title is-4" id="T7-Spotify">T7: Permanent Account Lockout via Identifier Hijacking</h3>
                   
                   <h4 class="title is-5" style="margin-top: 20px;">Demonstration</h4>
@@ -1466,6 +1615,104 @@
                       <h6 style="font-weight: bold; margin-bottom: 10px; color: #721c24;">Account State Corruption:</h6>
                       <p style="margin-bottom: 0; line-height: 1.8;">
                         This attack exposes a fundamental flaw in Spotify's account state management: the system maintains inconsistent state information that creates ambiguous, unresolvable situations for legitimate users while enabling persistent attacker control.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                -->
+                <div style="margin-top: 30px; padding: 20px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
+                  <h3 class="title is-4" id="T7-Spotify">T7: Registration Denial of Service via Identifier Lock-in</h3>
+
+                  <h4 class="title is-5" style="margin-top: 20px;">Demonstration</h4>
+                  <p style="margin-bottom: 20px;">
+                    An attacker registers an account using the victim's email address and an attacker-chosen password before proving ownership of that address. The identifier is locked before verification (<strong>Q3</strong>), blocking the victim's own registration. After the attacker changes the account email, the original address remains unavailable for registration even though login rejects it as not found. This registration and authentication mismatch constitutes <strong>T7</strong>.
+                  </p>
+
+                  <div style="margin: 20px 0; padding: 20px; background-color: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px;">
+                    <h5 style="font-size: 1.1em; font-weight: bold; margin-bottom: 15px; color: #856404;">Attack Escalation:</h5>
+                    <ol style="margin-left: 20px; padding-left: 10px; line-height: 1.8;">
+                      <li style="margin-bottom: 8px;">
+                        The attacker registers with the victim's email address and sets an attacker-chosen password. Registration locks the email address before ownership verification.
+                      </li>
+                      <li style="margin-bottom: 8px;">
+                        Using the password from the pre-registration phase, the attacker logs into the account and navigates to email settings.
+                      </li>
+                      <li style="margin-bottom: 8px;">
+                        The attacker changes the primary email from <code style="background-color: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: monospace;">victim@gmail.com</code> to a different attacker-controlled address: <code style="background-color: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: monospace;">attacker2@gmail.com</code>, completing the account's current-password check with the password they set during registration.
+                      </li>
+                      <li style="margin-bottom: 8px;">
+                        The account email is updated. The victim's original address nevertheless remains blocked in the registration flow.
+                      </li>
+                    </ol>
+                    <div style="margin-top: 12px; padding: 10px; background-color: #fff9e6; border-radius: 4px; color: #856404;">
+                      <strong>Observation:</strong> The victim's email address is now in an ambiguous state: it is no longer associated with any active account, but the system remembers that it was previously used, preventing its reuse.
+                    </div>
+                  </div>
+
+                  <div style="margin: 20px 0; padding: 20px; background-color: #d1ecf1; border-left: 4px solid #17a2b8; border-radius: 4px;">
+                    <h5 style="font-size: 1.1em; font-weight: bold; margin-bottom: 15px; color: #0c5460;">Victim's Failed Attempts:</h5>
+                    <div style="margin-bottom: 15px;">
+                      <h6 style="font-weight: bold; margin-bottom: 8px; color: #0c5460;">Attempt 1: Standard Login</h6>
+                      <p style="margin-bottom: 0; line-height: 1.8;">
+                        The victim tries to log in using <code style="background-color: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: monospace;">victim@gmail.com</code>. The system responds: <strong>"Account not found"</strong> or <strong>"Invalid email"</strong>.
+                      </p>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                      <h6 style="font-weight: bold; margin-bottom: 8px; color: #0c5460;">Attempt 2: New Registration</h6>
+                      <p style="margin-bottom: 0; line-height: 1.8;">
+                        The victim attempts to create a new account using <code style="background-color: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: monospace;">victim@gmail.com</code>. The system blocks registration with: <strong>"Email already registered"</strong> or <strong>"This email is already in use"</strong>, despite the email not being associated with any accessible account.
+                      </p>
+                    </div>
+                    <div>
+                      <h6 style="font-weight: bold; margin-bottom: 8px; color: #0c5460;">Attempt 3: Google OAuth</h6>
+                      <p style="margin-bottom: 0; line-height: 1.8;">
+                        The victim clicks <strong>"Continue with Google"</strong> and selects <code style="background-color: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: monospace;">victim@gmail.com</code>. The system detects a conflict and redirects to login instead of creating an account, trapping the victim in a loop.
+                      </p>
+                    </div>
+                    <div style="margin-top: 12px; padding: 10px; background-color: #e7f3f5; border-radius: 4px; font-weight: bold; color: #0c5460;">
+                      <strong>Result:</strong> The tested email address is blocked from registration, while login and the tested OAuth flow do not restore access.
+                    </div>
+                  </div>
+
+                  <div style="text-align: center; margin: 30px 0;">
+                    <img src="./static/images/question/Spotify - T7（1）.png" alt="Spotify T7 First Screenshot" class="zoomable" style="width: 654px; max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); margin-bottom: 20px; display: block; margin-left: auto; margin-right: auto;">
+                    <p style="font-style: italic; margin-top: 10px; color: #666; margin-bottom: 20px;">
+                      Figure: The ambiguous account state that prevents standard login.
+                    </p>
+                    <img src="./static/images/question/Spotify - T7(2).png" alt="Spotify T7 Second Screenshot" class="zoomable" style="width: 654px; max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); margin-bottom: 20px; display: block; margin-left: auto; margin-right: auto;">
+                    <p style="font-style: italic; margin-top: 10px; color: #666; margin-bottom: 20px;">
+                      Figure: The registration block that prevents new account creation.
+                    </p>
+                    <img src="./static/images/question/Spotify - T7 (3).png" alt="Spotify T7 Third Screenshot" class="zoomable" style="width: 654px; max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); display: block; margin-left: auto; margin-right: auto;">
+                    <p style="font-style: italic; margin-top: 10px; color: #666;">
+                      Figure: The OAuth conflict encountered when attempting to use the locked identifier.
+                    </p>
+                  </div>
+
+                  <div style="margin: 20px 0; padding: 20px; background-color: #f8d7da; border-left: 4px solid #dc3545; border-radius: 4px;">
+                    <h5 style="font-size: 1.1em; font-weight: bold; margin-bottom: 15px; color: #721c24;">Impact and Consequences:</h5>
+                    <div style="margin-bottom: 20px;">
+                      <h6 style="font-weight: bold; margin-bottom: 10px; color: #721c24;">Registration Denial of Service:</h6>
+                      <p style="margin-bottom: 0; line-height: 1.8;">
+                        The identifier remains unavailable in the tested registration flow after the account email changes. The inconsistent state prevents the victim from registering with that address.
+                      </p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                      <h6 style="font-weight: bold; margin-bottom: 10px; color: #721c24;">OAuth Bypass Exploitation:</h6>
+                      <p style="margin-bottom: 0; line-height: 1.8;">
+                        Even the security benefits of OAuth are neutralized, as the system's conflict resolution logic forces users into a broken authentication state. This demonstrates how poor account state management can undermine stronger authentication methods.
+                      </p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                      <h6 style="font-weight: bold; margin-bottom: 10px; color: #721c24;">Support System Overload:</h6>
+                      <p style="margin-bottom: 0; line-height: 1.8;">
+                        The tested login and registration paths do not resolve the conflicting identifier state. Recovery may require support intervention; the duration and outcome of that process were not established by this demonstration.
+                      </p>
+                    </div>
+                    <div>
+                      <h6 style="font-weight: bold; margin-bottom: 10px; color: #721c24;">Account State Corruption:</h6>
+                      <p style="margin-bottom: 0; line-height: 1.8;">
+                        The registration and authentication subsystems disagree about whether the original email belongs to an account. This inconsistency blocks legitimate registration even after the attacker changes the account email.
                       </p>
                     </div>
                   </div>

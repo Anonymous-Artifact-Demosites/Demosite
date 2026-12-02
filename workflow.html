@@ -673,8 +673,14 @@
                 
                 (attacks || []).forEach((attack) => {
                     const li = document.createElement('li');
+                    if (attack === 'T4') {
+                        li.textContent = attack;
+                        el.appendChild(li);
+                        return;
+                    }
                     const link = document.createElement('a');
-                    link.href = `video.html${window.location.search}#${attack}`;
+                    const caseAnchor = attack === 'T3' ? 'T3-Pinterest' : attack;
+                    link.href = `video.html${window.location.search}#${caseAnchor}`;
                     link.textContent = attack;
                     link.target = '_blank';
                     link.rel = 'noopener noreferrer';
