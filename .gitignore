@@ -1,0 +1,11 @@
+.specstory/
+.cursor/
+.vscode/
+.idea/
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.temp
