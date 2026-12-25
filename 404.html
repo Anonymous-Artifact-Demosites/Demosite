@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>404 Not Found · Ship of Theseus</title>
+<style>
+:root {
+  --paper: #ffffff;
+  --ink: #102e40;
+  --text: #354e60;
+  --link: #80451f;
+  --rule: #c6c6c6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 "Segoe UI", Arial, sans-serif;
+}
+.notice {
+  width: min(86%, 1320px);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: auto;
+  padding: 32px 0 5vh;
+  padding-inline-start: calc(clamp(30px, 2.85vw, 40px) + clamp(11px, 1vw, 15px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.kicker {
+  margin: 0 0 12px;
+  color: #675e55;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.kicker span { color: var(--link); }
+h1 {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.12;
+}
+.copy {
+  max-width: 50ch;
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
+}
+.rule {
+  width: min(640px, 100%);
+  height: 1px;
+  margin-top: 29px;
+  background: var(--rule);
+}
+.opening { display: none; }
+html.awaiting .error-notice { display: none; }
+html.awaiting .opening { display: flex; }
+.opening-failed { display: none; }
+html.load-failed .opening-progress { display: none; }
+html.load-failed .opening-failed { display: block; }
+.opening-track {
+  position: relative;
+  width: min(640px, 100%);
+  height: 2px;
+  margin-top: 29px;
+  overflow: hidden;
+  background: var(--rule);
+}
+.opening-track::after {
+  content: "";
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--link);
+  animation: opening-progress 1.6s ease-in-out infinite alternate;
+}
+.retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 23px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  cursor: pointer;
+  font: 600 17px/1.5 "Segoe UI", Arial, sans-serif;
+}
+.retry:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.retry:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+@keyframes opening-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(286%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening-track::after { animation: none; width: 100%; }
+}
+@media (max-width: 800px) {
+  .notice { width: 89%; max-width: 560px; padding: 26px 0; }
+  h1 { font-size: clamp(32px, 9vw, 44px); }
+  .copy { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+<main class="notice error-notice">
+  <p class="kicker">Ship of Theseus <span aria-hidden="true">/ 404</span></p>
+  <h1>Page not found</h1>
+  <p class="copy">The page could not be found. Check the address and try again.</p>
+  <div class="rule" aria-hidden="true"></div>
+</main>
+</body>
+</html>
